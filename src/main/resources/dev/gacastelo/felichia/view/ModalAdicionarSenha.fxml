@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" prefHeight="480" prefWidth="480" spacing="15" styleClass="senha-root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.gacastelo.felichia.Controller.AdicionarSenhaController">
+
+    <padding>
+        <Insets bottom="25" left="30" right="30" top="25" />
+    </padding>
+
+    <!-- Título -->
+    <Label styleClass="modal-title" text="Adicionar Nova Senha" />
+
+    <!-- Nome do site -->
+    <VBox spacing="5">
+        <Label styleClass="field-label" text="Nome do Site" />
+        <TextField fx:id="txtSite" promptText="Ex: Google, GitHub..." styleClass="input-field" />
+    </VBox>
+
+    <!-- Nome de usuário -->
+    <VBox spacing="5">
+        <Label styleClass="field-label" text="Nome de Usuário (opcional)" />
+        <TextField fx:id="txtUsuario" promptText="Digite seu usuário ou e-mail" styleClass="input-field" />
+    </VBox>
+
+    <!-- Senha -->
+    <VBox spacing="5">
+        <Label styleClass="field-label" text="Senha" />
+
+        <HBox alignment="CENTER" spacing="8">
+         <StackPane HBox.hgrow="ALWAYS">
+                  <PasswordField fx:id="txtSenha" promptText="Digite ou gere uma senha" styleClass="input-field" />
+                  <TextField fx:id="txtSenhaVisible" promptText="Digite ou gere uma senha" styleClass="input-field" visible="false" />
+         </StackPane>
+
+            <Button fx:id="btnOlho" onAction="#alternarVisibilidade" prefHeight="25.0" prefWidth="37.0" styleClass="btn-secondary" text="◉" textAlignment="CENTER" />
+
+            <Button fx:id="btnGerar" onAction="#gerarSenha" styleClass="btn-primary" text="Gerar" />
+
+        </HBox>
+    </VBox>
+
+    <!-- Tamanho da senha -->
+    <VBox spacing="5">
+        <Label styleClass="field-label" text="Tamanho da senha (8-512)" />
+      <HBox>
+         <children>
+      
+              <TextField fx:id="txtTamanho" onKeyTyped="#verifyTxtTamanho" promptText="Ex: 16" styleClass="input-field" text="16" />
+            <Region />
+         </children>
+      </HBox>
+    </VBox>
+
+    <!-- Opções da senha -->
+    <HBox alignment="CENTER" spacing="12">
+
+        <CheckBox fx:id="cbMaiusculas" selected="true" styleClass="checkbox-field" text="Maiúsculas" />
+
+        <CheckBox fx:id="cbMinusculas" selected="true" styleClass="checkbox-field" text="Minúsculas" />
+
+        <CheckBox fx:id="cbNumeros" selected="true" styleClass="checkbox-field" text="Números" />
+
+        <CheckBox fx:id="cbEspeciais" selected="true" styleClass="checkbox-field" text="Especiais" />
+
+    </HBox>
+   <Label fx:id="message" />
+
+    <Region VBox.vgrow="ALWAYS" />
+
+    <!-- Botões -->
+    <HBox alignment="CENTER" spacing="10">
+
+        <Button fx:id="btnSalvar" maxWidth="Infinity" onAction="#salvar" styleClass="btn-primary" text="Salvar" HBox.hgrow="ALWAYS" />
+
+        <Button fx:id="btnCancelar" maxWidth="Infinity" onAction="#cancelar" styleClass="btn-secondary" text="Cancelar" HBox.hgrow="ALWAYS" />
+
+        <Button fx:id="btnCopiar" maxWidth="Infinity" onAction="#copiarSenha" styleClass="btn-secondary" text="Copiar Senha" HBox.hgrow="ALWAYS" />
+
+    </HBox>
+
+</VBox>

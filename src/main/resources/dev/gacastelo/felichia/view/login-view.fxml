@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/17.0.12"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="dev.gacastelo.felichia.Controller.LoginController"
+        styleClass="cadastro-root">
+
+    <center>
+
+        <VBox alignment="CENTER"
+              spacing="15"
+              maxWidth="450"
+              fillWidth="true">
+
+            <padding>
+                <Insets top="30" bottom="30"
+                        left="25" right="25"/>
+            </padding>
+
+            <!-- Título -->
+            <Label text="Felichia"
+                   styleClass="titulo"/>
+
+            <Label text="Entre na sua conta"
+                   styleClass="subtitulo"/>
+
+            <!-- Usuário -->
+            <TextField fx:id="usernameInput"
+                       promptText="Usuário"
+                       maxWidth="Infinity"
+                       styleClass="campo"/>
+
+            <!-- Senha -->
+            <HBox spacing="5"
+                  alignment="CENTER">
+
+                <StackPane HBox.hgrow="ALWAYS">
+
+                    <PasswordField fx:id="passwordInput"
+                                   promptText="Senha"
+                                   maxWidth="Infinity"
+                                   styleClass="campo"/>
+
+                    <TextField fx:id="passwordInputVisible"
+                               promptText="Senha"
+                               visible="false"
+                               managed="false"
+                               maxWidth="Infinity"
+                               styleClass="campo"/>
+
+                </StackPane>
+
+                <Button fx:id="togglePassword"
+                        text="👁"
+                        onAction="#togglePasswordVisibility"
+                        styleClass="eye-button"/>
+
+            </HBox>
+
+            <!-- Mensagens -->
+            <Label fx:id="messageText"
+                   wrapText="true"
+                   maxWidth="Infinity"/>
+
+            <!-- Botões -->
+            <HBox spacing="10"
+                  alignment="CENTER"
+                  fillHeight="true">
+
+                <Button text="Entrar"
+                        onAction="#onLoginClick"
+                        HBox.hgrow="ALWAYS"
+                        maxWidth="Infinity"
+                        styleClass="primary-button"/>
+
+                <Button text="Cadastrar"
+                        onAction="#onCadastroClick"
+                        HBox.hgrow="ALWAYS"
+                        maxWidth="Infinity"
+                        styleClass="secondary-button"/>
+
+                <Button text="Sair"
+                        onAction="#onSairClick"
+                        HBox.hgrow="ALWAYS"
+                        maxWidth="Infinity"
+                        styleClass="secondary-button"/>
+
+            </HBox>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

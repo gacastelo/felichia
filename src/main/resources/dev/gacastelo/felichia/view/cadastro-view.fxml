@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/17.0.12"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="dev.gacastelo.felichia.Controller.CadastroController"
+        styleClass="cadastro-root">
+
+    <center>
+
+        <VBox alignment="CENTER"
+              spacing="15"
+              maxWidth="450"
+              fillWidth="true">
+
+            <padding>
+                <Insets top="30" bottom="30"
+                        left="25" right="25"/>
+            </padding>
+
+            <Label text="Cadastro"
+                   styleClass="titulo"/>
+
+            <Label text="Crie sua conta!"
+                   styleClass="subtitulo"/>
+
+            <!-- Usuário -->
+            <TextField fx:id="usernameInput"
+                       promptText="Usuário"
+                       maxWidth="Infinity"
+                       styleClass="campo"/>
+
+            <!-- Senha -->
+            <HBox spacing="5" alignment="CENTER">
+
+                <StackPane HBox.hgrow="ALWAYS">
+
+                    <PasswordField fx:id="passwordInput"
+                                   promptText="Senha"
+                                   maxWidth="Infinity"
+                                   styleClass="campo"/>
+
+                    <TextField fx:id="passwordInputVisible"
+                               promptText="Senha"
+                               visible="false"
+                               managed="false"
+                               maxWidth="Infinity"
+                               styleClass="campo"/>
+
+                </StackPane>
+
+                <Button
+                        text="👁"
+                        onAction="#togglePasswordVisibility"
+                        styleClass="eye-button"/>
+
+            </HBox>
+
+            <!-- Confirmar senha -->
+            <HBox spacing="5" alignment="CENTER">
+
+                <StackPane HBox.hgrow="ALWAYS">
+
+                    <PasswordField fx:id="passwordInput1"
+                                   promptText="Confirme sua senha"
+                                   maxWidth="Infinity"
+                                   styleClass="campo"/>
+
+                    <TextField fx:id="passwordInputVisible1"
+                               promptText="Confirme sua senha"
+                               visible="false"
+                               managed="false"
+                               maxWidth="Infinity"
+                               styleClass="campo"/>
+
+                </StackPane>
+
+                <Button
+                        text="👁"
+                        onAction="#togglePasswordVisibility1"
+                        styleClass="eye-button"/>
+
+            </HBox>
+
+            <!-- Botões -->
+            <HBox spacing="10"
+                  alignment="CENTER"
+            >
+
+                <Button text="Cadastrar"
+                        onAction="#onCadastroClick"
+                        HBox.hgrow="ALWAYS"
+                        maxWidth="Infinity"
+                        styleClass="primary-button"/>
+
+                <Button text="Voltar"
+                        onAction="#onVoltarClick"
+                        HBox.hgrow="ALWAYS"
+                        maxWidth="Infinity"
+                        styleClass="secondary-button"/>
+
+            </HBox>
+
+            <Label fx:id="messageText"
+                   wrapText="true"
+                   maxWidth="Infinity"/>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

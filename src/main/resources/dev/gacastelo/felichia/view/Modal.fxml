@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="dev.gacastelo.felichia.Controller.ModalController"
+           fx:id="container"
+           prefWidth="400"
+           prefHeight="300"
+           styleClass="modal-root">
+
+</StackPane>

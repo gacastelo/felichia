@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="cadastro-root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.gacastelo.felichia.Controller.MainController">
+
+    <!-- CABEÇALHO -->
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets bottom="15" left="30" right="30" top="25" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label styleClass="titulo" text="FELICHIA" />
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Label styleClass="subtitulo" text="PASSWORD MANAGER" />
+            </HBox>
+
+            <Separator />
+        </VBox>
+    </top>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <center>
+        <VBox spacing="18">
+            <padding>
+                <Insets bottom="25" left="30" right="30" top="20" />
+            </padding>
+
+            <VBox spacing="5" />
+
+            <!-- PESQUISA E AÇÕES -->
+            <VBox spacing="12">
+
+                <TextField fx:id="searchInput" maxWidth="Infinity" onKeyReleased="#onPesquisar" promptText="Pesquisar por site ou usuário..." styleClass="campo" />
+
+                <HBox alignment="CENTER_LEFT">
+                    <HBox spacing="8.0">
+                        <Button onAction="#onAdicionar" styleClass="primary-button" text="Adicionar" />
+
+                        <Button onAction="#onRemover" styleClass="secondary-button" text="Remover" />
+
+                        <Button onAction="#onAlterar" styleClass="secondary-button" text="Alterar" />
+
+                        <Button onAction="#onAtualizar" styleClass="secondary-button" text="Atualizar" />
+
+                        <Button onAction="#onCopiarUsuario" styleClass="secondary-button" text="Copiar Usuário" />
+
+                        <Button onAction="#onCopiarSenha" styleClass="secondary-button" text="Copiar Senha" />
+                    </HBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                        <Button onAction="#onBackup" styleClass="secondary-button" text="Backup" />
+
+                        <Button onAction="#onTemas" styleClass="secondary-button" text="Temas" />
+
+                        <Button onAction="#onVoltar" styleClass="secondary-button" text="Voltar" />
+                    </HBox>
+
+                </HBox>
+
+                 <Region />
+
+            </VBox>
+
+            <!-- TABELA -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS">
+
+                <HBox alignment="CENTER_LEFT">
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <Label fx:id="totalSenhasLabel" styleClass="subtitulo" text="0 senhas" />
+                </HBox>
+
+                <TableView fx:id="senhasTable" styleClass="senhas-table" VBox.vgrow="ALWAYS">
+
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+
+                    <placeholder>
+                        <Label styleClass="subtitulo" text="Nenhuma senha cadastrada." />
+                    </placeholder>
+
+                    <columns>
+
+                        <TableColumn fx:id="siteColumn" prefWidth="250" text="SITE" />
+
+                        <TableColumn fx:id="usuarioColumn" prefWidth="250" text="USUÁRIO" />
+
+                        <TableColumn fx:id="modificacaoColumn" prefWidth="200" text="ÚLTIMA MODIFICAÇÃO" />
+
+                    </columns>
+
+                </TableView>
+
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

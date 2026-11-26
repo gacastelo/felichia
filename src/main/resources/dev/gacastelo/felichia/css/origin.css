@@ -1,0 +1,180 @@
+
+/* =================================
+   FELICHIA - TEMA PRETO E ROXO
+   ================================= */
+
+/* Fundo principal */
+.cadastro-root {
+    -fx-background-color: #15141B;
+    -fx-font-family: "Roboto", "Arial";
+}
+
+/* Container central, caso queira utilizá-lo */
+.login-card {
+    -fx-background-color: #201E29;
+    -fx-background-radius: 16px;
+    -fx-border-color: #34303F;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-padding: 30px;
+}
+
+/* Título */
+.titulo {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Subtítulo */
+.subtitulo {
+    -fx-font-size: 13px;
+    -fx-text-fill: #B7B2C5;
+}
+
+/* Campos de texto */
+.campo {
+    -fx-background-color: #292633;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #918B9F;
+    -fx-border-color: #403B4D;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px;
+    -fx-font-size: 14px;
+}
+
+/* Campo selecionado */
+.campo:focused {
+    -fx-border-color: #8E7CC3;
+    -fx-border-width: 1.5px;
+}
+
+/* Botão principal */
+.primary-button {
+    -fx-background-color: #8E7CC3;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 11px 20px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #7667A3;
+}
+
+/* Botão secundário */
+.secondary-button {
+    -fx-background-color: #34303F;
+    -fx-text-fill: #D8D1EB;
+    -fx-background-radius: 8px;
+    -fx-padding: 11px 20px;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #494258;
+}
+
+/* Botão de mostrar senha */
+.eye-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #B7A5E5;
+    -fx-font-size: 17px;
+    -fx-cursor: hand;
+}
+
+.eye-button:hover {
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Mensagens */
+.message-label {
+    -fx-text-fill: #f6f3fd;
+    -fx-font-size: 12px;
+}
+
+/* Links */
+.link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #B7A5E5;
+    -fx-cursor: hand;
+}
+
+.link-button:hover {
+    -fx-text-fill: #FFFFFF;
+}
+
+/* =================================
+   TABELA DE SENHAS
+   ================================= */
+
+.senhas-table {
+    -fx-background-color: #201E29;
+    -fx-background-radius: 10px;
+    -fx-border-color: #34303F;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-table-cell-border-color: #34303F;
+    -fx-padding: 5px;
+}
+
+/* Cabeçalho */
+.senhas-table .column-header-background {
+    -fx-background-color: #292633;
+    -fx-background-radius: 10px 10px 0 0;
+}
+
+.senhas-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 42px;
+}
+
+.senhas-table .column-header .label {
+    -fx-text-fill: #B7A5E5;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* Células */
+.senhas-table .table-cell {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-padding: 12px;
+    -fx-border-color: transparent transparent #34303F transparent;
+}
+
+/* Linhas */
+.senhas-table .table-row-cell {
+    -fx-background-color: #201E29;
+    -fx-cell-size: 45px;
+}
+
+.senhas-table .table-row-cell:odd {
+    -fx-background-color: #252330;
+}
+
+.senhas-table .table-row-cell:hover {
+    -fx-background-color: #34303F;
+}
+
+/* Linha selecionada */
+.senhas-table .table-row-cell:selected {
+    -fx-background-color: #494258;
+}
+
+.senhas-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Scrollbar */
+.senhas-table .scroll-bar:vertical,
+.senhas-table .scroll-bar:horizontal {
+    -fx-background-color: #201E29;
+}
+
+.senhas-table .scroll-bar .thumb {
+    -fx-background-color: #7667A3;
+    -fx-background-radius: 10px;
+}
