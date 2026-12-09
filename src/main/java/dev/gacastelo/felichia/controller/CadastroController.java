@@ -1,5 +1,5 @@
 
-package dev.gacastelo.felichia.Controller;
+package dev.gacastelo.felichia.controller;
 
 import dev.gacastelo.felichia.navigation.Navigator;
 import dev.gacastelo.felichia.util.PasswordViewer;
@@ -17,7 +17,6 @@ public class CadastroController {
     @FXML
     private TextField usernameInput;
 
-    // Senha
     @FXML
     private PasswordField passwordInput;
 

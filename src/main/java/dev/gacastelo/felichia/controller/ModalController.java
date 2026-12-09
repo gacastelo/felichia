@@ -1,5 +1,5 @@
 
-package dev.gacastelo.felichia.Controller;
+package dev.gacastelo.felichia.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;

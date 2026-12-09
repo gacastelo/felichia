@@ -1,13 +1,11 @@
 
-package dev.gacastelo.felichia.Controller;
+package dev.gacastelo.felichia.controller;
 
-import dev.gacastelo.felichia.FelichiaApplication;
 import dev.gacastelo.felichia.navigation.Navigator;
 import dev.gacastelo.felichia.util.PasswordViewer;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;

@@ -4,14 +4,14 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox alignment="CENTER" prefHeight="480" prefWidth="480" spacing="15" styleClass="senha-root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.gacastelo.felichia.Controller.AdicionarSenhaController">
+<VBox alignment="CENTER" prefHeight="480" prefWidth="480" spacing="15" styleClass="senha-root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.gacastelo.felichia.controller.AdicionarSenhaController">
 
     <padding>
         <Insets bottom="25" left="30" right="30" top="25" />
     </padding>
 
     <!-- Título -->
-    <Label styleClass="modal-title" text="Adicionar Nova Senha" />
+    <Label fx:id="title" styleClass="modal-title" text="Criar nova senha"/>
 
     <!-- Nome do site -->
     <VBox spacing="5">
@@ -75,9 +75,9 @@
 
         <Button fx:id="btnSalvar" maxWidth="Infinity" onAction="#salvar" styleClass="btn-primary" text="Salvar" HBox.hgrow="ALWAYS" />
 
-        <Button fx:id="btnCancelar" maxWidth="Infinity" onAction="#cancelar" styleClass="btn-secondary" text="Cancelar" HBox.hgrow="ALWAYS" />
-
         <Button fx:id="btnCopiar" maxWidth="Infinity" onAction="#copiarSenha" styleClass="btn-secondary" text="Copiar Senha" HBox.hgrow="ALWAYS" />
+
+        <Button fx:id="btnCancelar" maxWidth="Infinity" onAction="#cancelar" styleClass="btn-secondary" text="Cancelar" HBox.hgrow="ALWAYS" />
 
     </HBox>
 

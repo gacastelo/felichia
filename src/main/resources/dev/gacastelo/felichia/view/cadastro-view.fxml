@@ -7,7 +7,7 @@
 <BorderPane
         xmlns="http://javafx.com/javafx/17.0.12"
         xmlns:fx="http://javafx.com/fxml/1"
-        fx:controller="dev.gacastelo.felichia.Controller.CadastroController"
+        fx:controller="dev.gacastelo.felichia.controller.CadastroController"
         styleClass="cadastro-root">
 
     <center>
