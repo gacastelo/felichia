@@ -1,57 +1,77 @@
-package dev.gacastelo.felichia;
+    package dev.gacastelo.felichia;
 
-import dev.gacastelo.felichia.Controller.ModalController;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
-import javafx.stage.Modality;
-import javafx.stage.StageStyle;
+    import dev.gacastelo.felichia.controller.ModalController;
+    import javafx.fxml.FXMLLoader;
+    import javafx.scene.Node;
+    import javafx.scene.Scene;
+    import javafx.stage.Stage;
+    import javafx.stage.Modality;
+    import javafx.stage.StageStyle;
 
-import java.util.Objects;
+    import java.util.Objects;
 
-public class Modal {
+    public class Modal {
 
-    private final ModalController controller;
+        private final ModalController controller;
 
-    public Modal(Stage owner, String cssPath) throws Exception {
+        private double xOffset = 0;
+        private double yOffset = 0;
 
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("view/Modal.fxml")
-        );
 
-        Node root = loader.load();
+        public Modal(Stage owner, String cssPath) throws Exception {
 
-        controller = loader.getController();
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("view/Modal.fxml")
+            );
 
-        Stage stage = new Stage();
-        stage.initOwner(owner);
-        stage.initModality(Modality.APPLICATION_MODAL);
-        stage.initStyle(StageStyle.UTILITY);
+            Node root = loader.load();
 
-        stage.setScene(new Scene((javafx.scene.Parent) root));
+            controller = loader.getController();
 
-        controller.configurar(stage);
+            Stage stage = new Stage();
+            stage.initOwner(owner);
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.initStyle(StageStyle.UNDECORATED);
+            tornarJanelaMovel(stage, root);
+            stage.setResizable(false);
+            stage.setMaximized(false);
+            stage.setTitle("Felichia");
 
-        stage.getScene().getStylesheets().add(
-                Objects.requireNonNull(getClass().getResource(cssPath)).toExternalForm()
-        );
+            stage.setScene(new Scene((javafx.scene.Parent) root));
+
+            controller.configurar(stage);
+
+            stage.getScene().getStylesheets().add(
+                    Objects.requireNonNull(getClass().getResource(cssPath)).toExternalForm()
+            );
+        }
+
+        public void setContent(Node content) {
+            controller.setContent(content);
+        }
+
+        public void setSize(double width, double height) {
+            controller.setSize(width, height);
+        }
+
+        public void abrir() {
+            controller.abrir();
+        }
+
+        public void fechar() {
+            controller.fechar();
+        }
+
+        private void tornarJanelaMovel(Stage stage, Node root) {
+            root.setOnMousePressed(event -> {
+                xOffset = event.getSceneX();
+                yOffset = event.getSceneY();
+            });
+
+            root.setOnMouseDragged(event -> {
+                stage.setX(event.getScreenX() - xOffset);
+                stage.setY(event.getScreenY() - yOffset);
+            });
+        }
     }
-
-    public void setContent(Node content) {
-        controller.setContent(content);
-    }
-
-    public void setSize(double width, double height) {
-        controller.setSize(width, height);
-    }
-
-    public void abrir() {
-        controller.abrir();
-    }
-
-    public void fechar() {
-        controller.fechar();
-    }
-}
 
