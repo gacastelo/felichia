@@ -1,0 +1,72 @@
+
+.senha-root {
+    -fx-background-color: #15141B;
+    -fx-font-family: "Roboto", "Arial";
+}
+
+.modal-title {
+    -fx-text-fill: #B7A5E5;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.field-label {
+    -fx-text-fill: #D8D1EB;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.input-field {
+    -fx-background-color: #292633;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #918B9F;
+    -fx-background-radius: 8px;
+    -fx-border-color: #403B4D;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px;
+}
+
+.input-field:focused {
+    -fx-border-color: #8E7CC3;
+    -fx-border-width: 1.5px;
+}
+
+.checkbox-field {
+    -fx-text-fill: #D8D1EB;
+    -fx-font-size: 14px;
+}
+
+.checkbox-field .box {
+    -fx-background-color: #292633;
+    -fx-border-color: #8E7CC3;
+    -fx-border-radius: 3px;
+}
+
+.checkbox-field:selected .mark {
+    -fx-background-color: white;
+}
+
+.btn-primary {
+    -fx-background-color: #8E7CC3;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+    -fx-padding: 10px 15px;
+    -fx-font-weight: bold;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #7667A3;
+}
+
+.btn-secondary {
+    -fx-background-color: #34303F;
+    -fx-text-fill: #D8D1EB;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+    -fx-padding: 10px 12px;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #494258;
+}
