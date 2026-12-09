@@ -1,5 +1,7 @@
-package dev.gacastelo.felichia.Controller;
+package dev.gacastelo.felichia.controller;
 
+import dev.gacastelo.felichia.util.ClipboardUtils;
+import dev.gacastelo.felichia.util.PasswordGenerator;
 import dev.gacastelo.felichia.util.PasswordViewer;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -8,7 +10,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 
-public class AdicionarSenhaController {
+public abstract class SenhaController {
     public TextField txtSite;
     public TextField txtUsuario;
     public PasswordField txtSenha;
@@ -24,6 +26,7 @@ public class AdicionarSenhaController {
     public Button btnSalvar;
     public Button btnCopiar;
     public Label message;
+    public Label title;
 
     @FXML
     public void alternarVisibilidade(ActionEvent actionEvent) {
@@ -38,7 +41,10 @@ public class AdicionarSenhaController {
         if (!txtTamanhoValido()){
             return;
         }
-        message.setText("gerou!");
+        String senha = PasswordGenerator.generatePassword(Integer.parseInt(txtTamanho.getText().trim()), cbMaiusculas.isSelected(), cbMinusculas.isSelected(), cbNumeros.isSelected(), cbEspeciais.isSelected());
+        txtSenha.setText(senha);
+        txtSenhaVisible.setText(senha);
+        message.setText("Senha gerada com sucesso!");
     }
 
     @FXML
@@ -52,11 +58,16 @@ public class AdicionarSenhaController {
     }
     @FXML
     public void copiarSenha(ActionEvent actionEvent) {
+        if (txtSenha.isVisible()) {
+            ClipboardUtils.copyToClipboard(txtSenha.getText());
+        } else {
+            ClipboardUtils.copyToClipboard(txtSenhaVisible.getText());
+        }
     }
 
     @FXML
     public void verifyTxtTamanho(KeyEvent keyEvent) {
-            txtTamanhoValido();
+        txtTamanhoValido();
     }
 
     private boolean txtTamanhoValido() {
@@ -75,5 +86,9 @@ public class AdicionarSenhaController {
             return false;
         }
         return true;
+    }
+
+    protected void setTitle(String title) {
+        this.title.setText(title);
     }
 }
